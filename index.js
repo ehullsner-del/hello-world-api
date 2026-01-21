@@ -14,6 +14,10 @@ app.get('/hello/:name', (req, res) => {
   res.json({ message: `Hello ${req.params.name}!` });
 });
 
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', uptime: process.uptime() });
+});
+
 app.listen(PORT, () => {
   console.log(`Hello World API running on http://localhost:${PORT}`);
 });
